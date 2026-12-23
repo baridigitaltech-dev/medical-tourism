@@ -17,7 +17,7 @@ export function ConfigNotice() {
   }
   if (!config.ga4Id && !config.pixelId) {
     notes.push(
-      "Analytics is off. Set NEXT_PUBLIC_GA4_MEASUREMENT_ID or NEXT_PUBLIC_META_PIXEL_ID, then accept the consent banner, before events are forwarded.",
+      "Analytics is off. Set NEXT_PUBLIC_GA4_MEASUREMENT_ID or NEXT_PUBLIC_META_PIXEL_ID before events are forwarded.",
     );
   }
 

@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           <p>
             To ask for a correction or deletion, email {email} and include the enquiry reference if you have one. Cross-border privacy terms for international patients still need legal review before launch.
           </p>
-          <p>Analytics, if enabled, loads only after you allow it. Declining analytics does not block the form or WhatsApp. Treatment details are not sent to advertising analytics.</p>
+          <p>This site uses analytics and the Meta Pixel to measure page visits and enquiry actions. Treatment details are not sent to advertising analytics.</p>
         </div>
       </article>
     </SiteChrome>

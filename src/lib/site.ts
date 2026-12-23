@@ -13,6 +13,8 @@
 export const publishedWhatsAppE164 = "918100452294";
 /** Public GA4 measurement ID supplied for this site. Not a secret. */
 export const publishedGa4MeasurementId = "G-0YDQNQ3LS9";
+/** Public Meta Pixel ID supplied for Bari Digital landing pages. Not a secret. */
+export const publishedMetaPixelId = "2242186796673528";
 export const publishedEmail = "info@baridigitaltech.com";
 
 export const brand = {
@@ -70,6 +72,12 @@ export function resolveGa4Id(envValue: string | undefined) {
   return publishedGa4MeasurementId;
 }
 
+export function resolveMetaPixelId(envValue: string | undefined) {
+  const trimmed = (envValue ?? "").trim();
+  if (/^\d{5,20}$/.test(trimmed)) return trimmed;
+  return publishedMetaPixelId;
+}
+
 export function getPublicConfig() {
   return {
     whatsapp: resolveWhatsAppNumber(
@@ -78,7 +86,7 @@ export function getPublicConfig() {
     ),
     siteUrl: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL, process.env.NODE_ENV),
     ga4Id: resolveGa4Id(process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID),
-    pixelId: (process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "").trim(),
+    pixelId: resolveMetaPixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID),
     contactEmail: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim() || publishedEmail,
     isProduction: process.env.NODE_ENV === "production",
   };

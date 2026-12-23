@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-import { AnalyticsScripts, ConsentBanner } from "@/components/analytics/ConsentBanner";
+import { AnalyticsScripts } from "@/components/analytics/ConsentBanner";
 import { getPublicConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -18,7 +18,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = getPublicConfig().siteUrl.url;
+const publicConfig = getPublicConfig();
+const siteUrl = publicConfig.siteUrl.url;
+const pixelId = publicConfig.pixelId;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
@@ -45,7 +47,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
-        <ConsentBanner />
+        {pixelId ? (
+          <noscript>
+            <img
+              height="1"
+              width="1"
+              alt=""
+              src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`}
+            />
+          </noscript>
+        ) : null}
         <AnalyticsScripts />
       </body>
     </html>

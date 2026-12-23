@@ -140,7 +140,7 @@ export const faqs = [
   {
     question: "How is my information used?",
     answer:
-      "Contact details and the speciality you select are used to reply to your enquiry. They are not sold. Analytics loads only if you allow it, and treatment details are not sent to advertising analytics.",
+      "Contact details and the speciality you select are used to reply to your enquiry. They are not sold. This site uses analytics and the Meta Pixel, and treatment details are not sent to advertising analytics.",
   },
 ] as const;
 
